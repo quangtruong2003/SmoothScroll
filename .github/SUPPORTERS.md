@@ -2,7 +2,8 @@
 
 SmoothScroll's README supporter section is updated by
 `.github/workflows/update-supporters.yml` every six hours and can also be run
-manually from the **Actions** tab.
+manually from the **Actions** tab. When the list changes, the workflow commits
+`README.md` directly to the default branch using the built-in `GITHUB_TOKEN`.
 
 ## Setup
 

@@ -10,13 +10,12 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  actions: write
   contents: write
-  pull-requests: write
 
 jobs:
   update-supporters:
     name: Refresh supporter list
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,32 +32,16 @@ jobs:
       - name: Update README supporter section
         run: node scripts/update-supporters.mjs
 
-      - name: Create or update supporter PR
-        id: supporter-pr
-        uses: peter-evans/create-pull-request@v8
-        with:
-          token: ${{ github.token }}
-          add-paths: README.md
-          branch: automation/update-supporters
-          delete-branch: false
-          base: master
-          commit-message: "docs: update supporters"
-          title: "docs: update supporters"
-          body: |
-            This PR refreshes the supporter list in README.md.
-
-            The update is generated automatically from Buy Me a Coffee.
-            Please review the generated supporter changes before merging.
-
-      # PR checks created with GITHUB_TOKEN may require manual approval before they run.
-      # Dispatch the required checks explicitly against the PR head commit.
-      - name: Dispatch required PR checks
-        if: >-
-          steps.supporter-pr.outputs.pull-request-number != '' &&
-          steps.supporter-pr.outputs.pull-request-operation != 'none'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_BRANCH: automation/update-supporters
+      - name: Commit and push README when changed
+        shell: bash
         run: |
-          gh workflow run ci.yml --ref "$PR_BRANCH" -f target_ref="$PR_BRANCH"
-          gh workflow run commitlint.yml --ref "$PR_BRANCH" -f target_ref="$PR_BRANCH"
+          if git diff --quiet -- README.md; then
+            echo "Supporter list is unchanged."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md
+          git commit -m "docs: update supporters"
+          git push origin "HEAD:${GITHUB_REF}"
