@@ -62,6 +62,7 @@ A special thank you to everyone supporting SmoothScroll.
 
 <!-- SMOOTHSCROLL_SUPPORTERS:START -->
 - 🥇 **Anonymous** — First supporter · ☕
+- **Anonymous** · ☕☕☕
 - **Emin** · ☕☕☕☕☕
 - **WaDaNaBe** · ☕☕☕
 - **Designer Friend** · ☕
