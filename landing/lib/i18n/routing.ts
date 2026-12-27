@@ -2,6 +2,7 @@ import type { Locale } from './dict'
 
 export const BASE_URL = 'https://smoothscroll.top'
 export const CONTENT_UPDATED = '2026-11-18'
+export const HOME_CONTENT_UPDATED = '2026-12-27'
 export type PageKind = 'home' | 'how-it-works' | 'faq' | 'privacy'
 
 const localePrefixes: Record<Locale, string> = { en: '', vi: '/vi', zh: '/zh' }

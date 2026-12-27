@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { intentPath, type IntentSlug } from './intent-links'
+import { WEBSITE_NAME } from './website-identity'
 
 const BASE_URL = 'https://smoothscroll.top'
 const OG_IMAGE = `${BASE_URL}/assets/og-image.png`
@@ -336,7 +337,7 @@ export function buildIntentMetadata(page: IntentPage): Metadata {
       title: page.title,
       description: page.description,
       url,
-      siteName: 'SmoothScroll',
+      siteName: WEBSITE_NAME,
       locale: 'en_US',
       type: 'website',
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: page.heading }],

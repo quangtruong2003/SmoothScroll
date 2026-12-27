@@ -57,7 +57,7 @@ test('homepage publishes complete social preview metadata', async ({ request }) 
   expect(html).toContain('name="description" content="Enjoy fluid 120 Hz mouse wheel scrolling across apps. Customize acceleration, scroll direction, and per-app or per-monitor profiles. No telemetry.')
   expect(html).toContain('property="og:title"')
   expect(html).toContain('property="og:description"')
-  expect(html).toContain('property="og:site_name" content="SmoothScroll"')
+  expect(html).toContain('property="og:site_name" content="SmoothScroll 120 Hz"')
   expect(html).toContain('property="og:url" content="https://smoothscroll.top/"')
   expect(html).toContain('property="og:image" content="https://smoothscroll.top/assets/og-image.png"')
   expect(html).toContain('property="og:image:width" content="1200"')
@@ -93,14 +93,14 @@ test('homepage publishes a consistent preferred site name', async ({ request }) 
   const graph = JSON.parse(match![1])['@graph'] as {
     '@type': string
     name?: string
-    alternateName?: string
+    alternateName?: string[]
     url?: string
   }[]
   const webSite = graph.find((item) => item['@type'] === 'WebSite')
 
   expect(webSite).toMatchObject({
-    name: 'SmoothScroll',
-    alternateName: 'Smooth Scroll',
+    name: 'SmoothScroll 120 Hz',
+    alternateName: expect.arrayContaining(['S120 Scroll', 'S120 Cuộn Mượt', 'S120 平滑滚动', 'SmoothScroll', 'Smooth Scroll']),
     url: 'https://smoothscroll.top/',
   })
 })
@@ -255,7 +255,7 @@ test('raw home HTML exposes locale links and page evidence', async ({ request })
   expect(html).toMatch(/href="\/vi\/?"/)
   expect(html).toMatch(/href="\/zh\/?"/)
   expect(webPage.author).toEqual({ '@id': 'https://smoothscroll.top/#organization' })
-  expect(webPage.dateModified).toBe('2026-11-18')
+  expect(webPage.dateModified).toBe('2026-12-27')
 })
 
 test('sitemap lists every localized canonical page', async ({ request }) => {

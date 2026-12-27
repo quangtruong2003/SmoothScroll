@@ -7,6 +7,7 @@ import { Navigation } from '@/components/Navigation'
 import { SearchIntentGuides } from '@/components/sections/SearchIntentGuides'
 import { intentPageBySlug, intentUrl, type IntentPage } from '@/lib/seo/intent-pages'
 import { INTENT_CONTENT_UPDATED } from '@/lib/seo/intent-links'
+import { WEBSITE_ALTERNATE_NAMES, WEBSITE_NAME } from '@/lib/seo/website-identity'
 
 const RELEASE_URL = 'https://github.com/quangtruong2003/SmoothScroll/releases/latest'
 
@@ -17,8 +18,8 @@ function IntentJsonLd({ page }: { page: IntentPage }) {
       '@type': 'WebSite',
       '@id': 'https://smoothscroll.top/#website',
       url: 'https://smoothscroll.top/',
-      name: 'SmoothScroll',
-      alternateName: 'Smooth Scroll',
+      name: WEBSITE_NAME,
+      alternateName: WEBSITE_ALTERNATE_NAMES,
     },
     {
       '@type': 'WebPage',
