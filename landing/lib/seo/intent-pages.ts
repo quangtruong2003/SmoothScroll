@@ -37,7 +37,7 @@ export const intentPages: readonly IntentPage[] = [
     description: 'Get a more Mac-like mouse-wheel feel on Windows 10 and 11 with configurable easing, animation time, acceleration, reverse direction, and per-app profiles.',
     eyebrow: 'Windows scroll feel guide',
     heading: 'Get Mac-like scrolling on Windows without changing your mouse',
-    lead: 'SmoothScroll turns each discrete mouse-wheel tick into a short eased motion, so Windows apps can feel less step-by-step and more continuous.',
+    lead: 'SmoothScroll turns each discrete mouse-wheel tick into a short eased motion, so Windows apps can feel less step-by-step and more continuous. It is Windows software, not a macOS app.',
     answer: 'For a more Mac-like scrolling feel on Windows, SmoothScroll intercepts mouse-wheel input at the Windows hook layer and re-emits it as configurable eased pulses. You can tune animation time, easing curve, acceleration, reverse direction, and per-app profiles instead of replacing your mouse or relying on one browser setting.',
     sections: [
       {
@@ -79,7 +79,7 @@ export const intentPages: readonly IntentPage[] = [
       },
       {
         question: 'Can I reverse scroll direction on Windows?',
-        answer: 'Yes. SmoothScroll includes a Reverse direction setting, and profiles let you keep different behavior for different workflows if needed.',
+        answer: 'Yes. SmoothScroll includes a Reverse direction setting. Reversing the direction does not change the easing curve or the animation time; configure those separately for the glide you prefer.',
       },
     ],
     related: ['smooth-mouse-wheel-windows', 'smooth-scrolling-chrome-windows'],
@@ -102,9 +102,9 @@ export const intentPages: readonly IntentPage[] = [
         ],
       },
       {
-        title: 'Control distance, duration, and acceleration separately',
+        title: 'Mouse wheel acceleration and scroll wheel settings',
         paragraphs: [
-          'Step size controls how far a notch travels. Animation time controls how long that movement takes to settle. Easing changes the shape of the motion, while acceleration lets consecutive wheel ticks build momentum when you spin faster.',
+          'Step size controls how far a notch travels. Animation time controls how long that movement takes to settle. Easing changes the shape of the motion, while mouse wheel acceleration lets consecutive wheel ticks build momentum when you spin faster. Adjust the maximum acceleration to limit that extra travel. This is different from pointer acceleration, which changes how the cursor moves when you move the mouse.',
           'Keeping these controls separate is useful because “faster” and “smoother” are not the same thing. You can reduce step size for precise reading while preserving a soft deceleration, or shorten animation time for a code editor without increasing distance.',
         ],
       },
@@ -141,13 +141,20 @@ export const intentPages: readonly IntentPage[] = [
   {
     slug: 'fix-choppy-scrolling-windows-11',
     primaryQuery: 'fix choppy scrolling windows 11',
-    title: 'Fix Choppy Scrolling on Windows 11 | SmoothScroll',
-    description: 'If mouse-wheel scrolling feels jumpy in Windows 11, turn discrete wheel ticks into continuous motion with configurable easing and per-app profiles.',
+    title: 'Enable Smooth Scrolling on Windows 11 and 10 | SmoothScroll',
+    description: 'Learn how to make Windows 11 and 10 mouse-wheel scrolling smoother. Adjust scroll distance, enable SmoothScroll, and test an app profile for choppy wheel motion.',
     eyebrow: 'Windows 11 troubleshooting guide',
-    heading: 'Make choppy mouse-wheel scrolling feel smoother on Windows 11',
+    heading: 'Make choppy mouse-wheel scrolling feel smoother on Windows 11 and 10',
     lead: 'If the problem is the way discrete wheel ticks are rendered by an app, SmoothScroll can replace those abrupt steps with configurable eased motion.',
     answer: 'When Windows 11 mouse-wheel scrolling feels choppy because apps render discrete wheel ticks without consistent smoothing, SmoothScroll can turn those ticks into eased output. It does not claim to fix unrelated display, driver, or performance problems; it specifically changes how wheel scrolling is delivered to applications.',
     sections: [
+      {
+        title: 'How to enable smooth scrolling in Windows 11 and 10',
+        paragraphs: [
+          'On Windows 11, open Settings > Bluetooth & devices > Mouse. On Windows 10, open Settings > Devices > Mouse. Choose multiple lines at a time and adjust Lines to scroll at a time if one notch travels too far. These settings control distance, not a universal smooth-scrolling animation.',
+          'For a system-level animation, download and install SmoothScroll, turn Smooth Scrolling on from the tray, then compare wheel motion in the affected app. Start with the default profile and change only one setting at a time: step size for distance, animation time and easing for the glide. Use an app profile or exclude an app when native scrolling works better.',
+        ],
+      },
       {
         title: 'First identify whether the problem is wheel motion or a wider system issue',
         paragraphs: [
@@ -178,6 +185,10 @@ export const intentPages: readonly IntentPage[] = [
     ],
     faq: [
       {
+        question: 'Does Windows 11 or Windows 10 have a universal smooth-scrolling switch?',
+        answer: 'No. The Windows mouse settings change wheel distance and which windows receive input. Individual apps can offer their own animations; SmoothScroll adds configurable easing at the Windows wheel-input layer for supported apps.',
+      },
+      {
         question: 'Does SmoothScroll fix every kind of Windows 11 scrolling stutter?',
         answer: 'No. SmoothScroll targets mouse-wheel input that feels abrupt because discrete wheel ticks are not being smoothed consistently. It does not fix unrelated GPU, display, browser-performance, or driver problems.',
       },
@@ -203,9 +214,9 @@ export const intentPages: readonly IntentPage[] = [
     answer: 'SmoothScroll can smooth mouse-wheel input in Chrome on Windows by processing wheel ticks before Chrome receives them. You can assign Chrome its own profile. Ctrl + wheel may pass through raw when Ctrl passthrough is enabled; otherwise smoothing preserves its zoom shortcut. Exclude Chrome when its zoom must receive untouched wheel events.',
     sections: [
       {
-        title: 'Browser smooth scrolling and system-level smoothing solve different problems',
+        title: 'Chrome built-in scrolling, extensions, and Windows-level smoothing',
         paragraphs: [
-          'A browser can decide how its own pages react to wheel events. That helps inside the browser, but it does not make File Explorer, VS Code, or another desktop app use the same motion. SmoothScroll operates at the Windows input layer, so the same engine can cover Chrome and the rest of your wheel-driven workflow.',
+          'Chrome can animate scrolling in the browser. Smooth-scrolling extensions may also change wheel behavior on the web pages they support. Neither option changes scrolling in File Explorer or other desktop apps. Chrome flags are experimental and may change or disappear, so there is no need to change a flag or install an extension to use SmoothScroll. It processes wheel input at the Windows layer instead.',
           'The useful part is not stacking every possible animation. It is choosing one predictable profile. If Chrome already feels good natively, exclude it. If its wheel distance or deceleration feels inconsistent with the rest of your apps, give Chrome a dedicated SmoothScroll profile.',
         ],
       },
@@ -257,10 +268,10 @@ export const intentPages: readonly IntentPage[] = [
     answer: 'SmoothScroll can give VS Code a dedicated mouse-wheel profile on Windows. A shorter animation time and controlled step size can keep line navigation precise. Ctrl + wheel passes through raw when Ctrl passthrough is active, or retains its shortcut meaning during smoothing otherwise. Exclude VS Code when wheel shortcuts need untouched input.',
     sections: [
       {
-        title: 'Why code editors benefit from a tighter profile',
+        title: 'How to enable smooth scrolling in VS Code',
         paragraphs: [
-          'Long easing tails can be pleasant for reading but frustrating when you are trying to land on a specific function, diff hunk, or terminal line. SmoothScroll profiles let VS Code use a shorter animation time and a step size chosen for precise navigation.',
-          'The profile applies at the Windows application level, so you can keep a softer browser profile at the same time. Switching between Chrome and VS Code does not require moving sliders manually.',
+          'For editor-only animation, open VS Code Settings with Ctrl+, and search for editor.smoothScrolling, then enable Editor: Smooth Scrolling. This is a built-in editor setting, not a Windows-wide wheel setting. If the editor already feels right with built-in scrolling, exclude VS Code from SmoothScroll.',
+          'For a Windows-level alternative, assign VS Code a dedicated SmoothScroll profile. Use a shorter animation time and smaller step size than on long reading pages so that the viewport settles near the function or diff hunk you want. Keep a separate softer browser profile; there is no need to move sliders when switching applications.',
         ],
       },
       {

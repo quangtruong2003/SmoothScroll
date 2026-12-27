@@ -5,7 +5,7 @@ export type IntentSlug =
   | 'smooth-scrolling-chrome-windows'
   | 'smooth-scrolling-vscode-windows'
 
-export const INTENT_CONTENT_UPDATED = '2026-11-18'
+export const INTENT_CONTENT_UPDATED = '2026-12-27'
 
 export const intentLinks: ReadonlyArray<{
   slug: IntentSlug
