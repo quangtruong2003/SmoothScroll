@@ -43,7 +43,7 @@ for (const intentPage of intentPages) {
 
     expect(types).toEqual(expect.arrayContaining(['WebPage', 'SoftwareApplication', 'BreadcrumbList', 'FAQPage']))
     expect(webPage).toMatchObject({ url: intentUrl(intentPage.slug), inLanguage: 'en' })
-    expect(webSite).toMatchObject({ name: 'SmoothScroll 120 Hz', alternateName: expect.arrayContaining(['S120 Scroll', 'S120 Cuộn Mượt', 'S120 平滑滚动']) })
+    expect(webSite).toMatchObject({ name: 'S120', alternateName: expect.arrayContaining(['S120 · Smooth Scrolling for Windows 10/11', 'S120 · Cuộn mượt Windows 10/11', 'S120 · Windows 10/11 平滑滚动']) })
     expect(software?.downloadUrl).toBe('https://github.com/quangtruong2003/SmoothScroll/releases/latest')
     expect(breadcrumb?.itemListElement?.map(({ item }) => item)).toEqual([
       'https://smoothscroll.top/',
