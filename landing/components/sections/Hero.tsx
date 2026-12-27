@@ -6,6 +6,7 @@ import { LogoWall } from '@/components/LogoWall'
 import { HeroBackground3D } from '@/components/sections/HeroBackground3D'
 import { type Dictionary, type Locale } from '@/lib/i18n/dict'
 import { localePath } from '@/lib/i18n/routing'
+import { WEBSITE_NAME } from '@/lib/seo/website-identity'
 
 interface HeroProps {
   locale: Locale
@@ -24,9 +25,12 @@ export function Hero({ locale, dict }: HeroProps) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
         <div className="container relative z-10">
           <div data-hero-copy className="mx-auto flex w-full min-w-0 max-w-5xl flex-col items-center gap-6 text-center">
-            <p data-hero-eyebrow className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm transition-colors duration-150">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-foreground" />
-              {h.eyebrow}
+            <p data-hero-eyebrow className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm transition-colors duration-150">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" />
+              <span className="min-w-0">
+                <span className="normal-case tracking-wide">{WEBSITE_NAME}</span>
+                {' · '}{h.eyebrow}
+              </span>
             </p>
 
             <h1 className="max-w-5xl text-balance text-[clamp(2.35rem,6.5vw,6.25rem)] font-bold leading-[1.02] sm:leading-[0.98] tracking-tight text-foreground transition-colors duration-150 [color:hsl(var(--foreground))]">

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { locales } from '@/lib/i18n/dict'
-import { absoluteLocaleUrl, BASE_URL, CONTENT_UPDATED, type PageKind } from '@/lib/i18n/routing'
+import { absoluteLocaleUrl, BASE_URL, CONTENT_UPDATED, HOME_CONTENT_UPDATED, type PageKind } from '@/lib/i18n/routing'
 import { INTENT_CONTENT_UPDATED, intentLinks, intentPath } from '@/lib/seo/intent-links'
 
 export const dynamic = 'force-static'
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: PageKind[] = ['home', 'how-it-works', 'faq', 'privacy']
   const localizedPages = locales.flatMap((locale) => pages.map((page) => ({
     url: absoluteLocaleUrl(locale, page),
-    lastModified: CONTENT_UPDATED,
+    lastModified: page === 'home' ? HOME_CONTENT_UPDATED : CONTENT_UPDATED,
     changeFrequency: page === 'home' ? 'weekly' as const : 'monthly' as const,
     priority: page === 'home' ? 1 : page === 'privacy' ? 0.3 : 0.8,
   })))

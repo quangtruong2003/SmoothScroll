@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { localePath } from '@/lib/i18n/routing'
 import type { Dictionary, Locale } from '@/lib/i18n/dict'
+import { WebsiteNames } from './WebsiteNames'
 
 interface WhatIsSmoothScrollProps {
   locale: Locale
@@ -23,6 +24,7 @@ export function WhatIsSmoothScroll({ locale, geo }: WhatIsSmoothScrollProps) {
           {' · '}
           <a href="https://github.com/quangtruong2003/SmoothScroll/releases/latest" className="text-primary hover:underline">{geo.releaseLabel}</a>
         </p>
+        <WebsiteNames locale={locale} />
       </div>
     </section>
   )

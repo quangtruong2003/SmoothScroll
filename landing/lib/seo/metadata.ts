@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { Dictionary, Locale } from '@/lib/i18n/dict'
 import { absoluteLocaleUrl, localeAlternates, type PageKind } from '@/lib/i18n/routing'
+import { WEBSITE_NAME } from './website-identity'
 
 const openGraphLocales: Record<Locale, 'en_US' | 'vi_VN' | 'zh_CN'> = {
   en: 'en_US',
@@ -36,7 +37,7 @@ export function buildMetadata(locale: Locale, page: PageKind, dictionary: Dictio
       title,
       description,
       url,
-      siteName: 'SmoothScroll',
+      siteName: WEBSITE_NAME,
       locale: openGraphLocales[locale],
       alternateLocale: Object.values(openGraphLocales).filter((value) => value !== openGraphLocales[locale]),
       type: 'website',

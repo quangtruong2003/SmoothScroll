@@ -25,7 +25,7 @@ describe('localized homepage SEO keyword intent', () => {
     const metadata = buildMetadata(locale as Locale, 'home', getDictionarySync(locale as Locale))
     expect(metadata.title).toEqual({ absolute: title })
     expect(metadata.description).toBe(description)
-    expect(metadata.openGraph).toMatchObject({ title, description, siteName: 'SmoothScroll' })
+    expect(metadata.openGraph).toMatchObject({ title, description, siteName: 'SmoothScroll 120 Hz' })
     expect(metadata.twitter).toMatchObject({ title, description })
     expect(title.match(/SmoothScroll/g)).toHaveLength(1)
   })

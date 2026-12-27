@@ -1,6 +1,7 @@
 import type { Dictionary, Locale } from '@/lib/i18n/dict'
-import { BASE_URL, CONTENT_UPDATED, absoluteLocaleUrl, htmlLang, type PageKind } from '@/lib/i18n/routing'
+import { BASE_URL, CONTENT_UPDATED, HOME_CONTENT_UPDATED, absoluteLocaleUrl, htmlLang, type PageKind } from '@/lib/i18n/routing'
 import { faqQuestions, homeFaqQuestions } from '@/lib/seo/faq'
+import { WEBSITE_ALTERNATE_NAMES, WEBSITE_NAME } from '@/lib/seo/website-identity'
 
 interface JsonLdProps {
   locale: Locale
@@ -50,13 +51,13 @@ export function JsonLd({ locale, page, dictionary }: JsonLdProps) {
       sameAs: ['https://github.com/quangtruong2003/SmoothScroll'],
     },
     {
-      '@type': 'WebSite', '@id': websiteId, url: `${BASE_URL}/`, name: 'SmoothScroll', alternateName: 'Smooth Scroll',
+      '@type': 'WebSite', '@id': websiteId, url: `${BASE_URL}/`, name: WEBSITE_NAME, alternateName: WEBSITE_ALTERNATE_NAMES,
       publisher: { '@id': organizationId }, inLanguage: htmlLang(locale),
     },
     {
       '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description,
       isPartOf: { '@id': websiteId }, about: { '@id': softwareId }, author: { '@id': organizationId },
-      dateModified: CONTENT_UPDATED, inLanguage: htmlLang(locale),
+      dateModified: page === 'home' ? HOME_CONTENT_UPDATED : CONTENT_UPDATED, inLanguage: htmlLang(locale),
     },
     {
       '@type': 'SoftwareApplication', '@id': softwareId, name: 'SmoothScroll', operatingSystem: 'Windows',
