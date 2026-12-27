@@ -6,8 +6,7 @@ on:
     paths:
       - 'landing/**'
       - '.github/workflows/deploy-landing.yml'
-  release:
-    types: [published]
+  # Releases use live GitHub API data; never redeploy historical tag snapshots.
   workflow_dispatch:
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued
@@ -17,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -25,7 +25,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: master
+          ref: refs/heads/master
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -66,6 +66,7 @@ jobs:
           path: landing/out
 
   deploy:
+    if: ${{ github.ref == 'refs/heads/master' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

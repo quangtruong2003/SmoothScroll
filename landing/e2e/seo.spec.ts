@@ -53,8 +53,8 @@ for (const [path, canonical] of canonicalCases) {
 test('homepage publishes complete social preview metadata', async ({ request }) => {
   const html = await (await request.get('/')).text()
 
-  expect(html).toContain('<title>Smooth Scrolling Software for Windows | SmoothScroll</title>')
-  expect(html).toContain('name="description" content="SmoothScroll is free smooth scrolling software for Windows 10 and 11.')
+  expect(html).toContain('<title>SmoothScroll – Free Smooth Scrolling for Windows 10/11</title>')
+  expect(html).toContain('name="description" content="Enjoy fluid 120 Hz mouse wheel scrolling across apps. Customize acceleration, scroll direction, and per-app or per-monitor profiles. No telemetry.')
   expect(html).toContain('property="og:title"')
   expect(html).toContain('property="og:description"')
   expect(html).toContain('property="og:site_name" content="SmoothScroll"')
@@ -282,3 +282,16 @@ test('keeps debug route out of search indexes', async ({ request }) => {
   const html = await (await request.get('/marquee-debug/')).text()
   expect(html).toMatch(/noindex/i)
 })
+
+for (const page of localePages.slice(0, 3)) {
+  test(`${page.path} publishes one localized homepage title and feature description`, async ({ request }) => {
+    const html = await (await request.get(page.path)).text()
+    const { title, description } = getDictionarySync(page.locale).seo!
+    expect(html.match(/<title>/g)).toHaveLength(1)
+    expect(html).toContain(`<title>${title}</title>`)
+    expect(html).toContain(`name="description" content="${description}"`)
+    expect(html).toContain(`property="og:title" content="${title}"`)
+    expect(html).toContain(`name="twitter:title" content="${title}"`)
+    expect(html).toContain('120 Hz')
+  })
+}
