@@ -30,4 +30,49 @@ describe('SEO intent pages', () => {
       }
     }
   })
+
+  it('answers Windows 11 and Windows 10 enablement directly before troubleshooting', () => {
+    const page = intentPages.find(p => p.slug === 'fix-choppy-scrolling-windows-11')!
+    expect(page.title).toContain('Windows 11')
+    expect(page.title).toContain('10')
+    expect(page.sections[0].title).toBe('How to enable smooth scrolling in Windows 11 and 10')
+    const instructions = page.sections[0].paragraphs.join(' ')
+    expect(instructions).toContain('Bluetooth & devices')
+    expect(instructions).toContain('Devices')
+    expect(instructions).toContain('Lines to scroll at a time')
+    expect(instructions).toContain('SmoothScroll')
+    expect(page.faq.some(item => item.question.includes('Windows 11') && item.question.includes('Windows 10'))).toBe(true)
+  })
+
+  it('separates Chrome browser settings and extensions from Windows-level wheel input', () => {
+    const page = intentPages.find(p => p.slug === 'smooth-scrolling-chrome-windows')!
+    const text = page.sections[0].paragraphs.join(' ')
+    expect(text).toContain('extensions')
+    expect(text).toContain('Chrome flags')
+    expect(text).toContain('dedicated SmoothScroll profile')
+  })
+
+  it('explains wheel acceleration and distinguishes it from pointer acceleration', () => {
+    const page = intentPages.find(p => p.slug === 'smooth-mouse-wheel-windows')!
+    const section = page.sections.find(s => s.title.includes('wheel acceleration'))!
+    expect(section).toBeDefined()
+    expect(section.paragraphs.join(' ')).toContain('maximum acceleration')
+    expect(section.paragraphs.join(' ')).toContain('pointer acceleration')
+  })
+
+  it('gives VS Code users the built-in settings path and a separate app profile option', () => {
+    const page = intentPages.find(p => p.slug === 'smooth-scrolling-vscode-windows')!
+    expect(page.sections[0].title).toContain('enable smooth scrolling in VS Code')
+    const text = page.sections[0].paragraphs.join(' ')
+    expect(text).toContain('Ctrl+,')
+    expect(text).toContain('editor.smoothScrolling')
+    expect(text).toContain('exclude VS Code')
+  })
+
+  it('clarifies Mac-like motion is Windows software and distinct from reverse direction', () => {
+    const page = intentPages.find(p => p.slug === 'mac-like-scrolling-windows')!
+    expect(page.lead).toContain('not a macOS app')
+    const reversal = page.faq.find(item => item.question.includes('reverse scroll direction'))!
+    expect(reversal.answer).toContain('does not change')
+  })
 })

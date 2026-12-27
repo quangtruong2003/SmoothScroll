@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { intentPages, intentUrl } from '../lib/seo/intent-pages'
+import { INTENT_CONTENT_UPDATED } from '../lib/seo/intent-links'
 
 for (const intentPage of intentPages) {
   const path = `/${intentPage.slug}/`
@@ -63,7 +64,7 @@ test('sitemap includes all English search-intent pages', async ({ request }) => 
   for (const intentPage of intentPages) {
     expect(xml).toContain(`<loc>${intentUrl(intentPage.slug)}</loc>`)
   }
-  expect(xml).toContain('<lastmod>2026-11-18</lastmod>')
+  expect(xml).toContain('<lastmod>' + INTENT_CONTENT_UPDATED + '</lastmod>')
 })
 
 test('English homepage and guide link to the search-intent cluster', async ({ request }) => {
@@ -81,4 +82,19 @@ test('VS Code page answers the query with exact editor and Windows context', asy
   expect(html).toContain('Smooth VS Code scrolling while keeping code navigation precise')
   expect(html).toContain('editor.smoothScrolling')
   expect(html).toContain('Does VS Code have built-in smooth scrolling?')
+})
+
+test('target queries receive actionable answers in the initial HTML', async ({ request }) => {
+  const expectations = [
+    ['/fix-choppy-scrolling-windows-11/', 'How to enable smooth scrolling in Windows 11 and 10', 'Lines to scroll at a time'],
+    ['/smooth-mouse-wheel-windows/', 'Mouse wheel acceleration and scroll wheel settings', 'pointer acceleration'],
+    ['/smooth-scrolling-chrome-windows/', 'Chrome built-in scrolling, extensions, and Windows-level smoothing', 'Chrome flags'],
+    ['/smooth-scrolling-vscode-windows/', 'How to enable smooth scrolling in VS Code', 'Ctrl+,'],
+    ['/mac-like-scrolling-windows/', 'not a macOS app', 'does not change the easing curve'],
+  ]
+  for (const [path, heading, explanation] of expectations) {
+    const html = await (await request.get(path)).text()
+    expect(html).toContain(heading)
+    expect(html).toContain(explanation)
+  }
 })
