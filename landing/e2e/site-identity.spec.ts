@@ -2,22 +2,22 @@ import { expect, test } from '@playwright/test'
 
 // Explicit fixtures to detect missing, reordered, or accidentally mistranslated labels.
 const names = [
-  ['en', 'English', 'S120 Scroll'],
-  ['vi', 'Tiếng Việt', 'S120 Cuộn Mượt'],
-  ['zh-Hans', '简体中文', 'S120 平滑滚动'],
-  ['fr', 'Français', 'S120 Défilement fluide'],
-  ['de', 'Deutsch', 'S120 Flüssiges Scrollen'],
-  ['hi', 'हिन्दी', 'S120 स्मूथ स्क्रॉलिंग'],
-  ['id', 'Bahasa Indonesia', 'S120 Gulir Mulus'],
-  ['it', 'Italiano', 'S120 Scorrimento fluido'],
-  ['ja', '日本語', 'S120 なめらかスクロール'],
-  ['ko', '한국어', 'S120 부드러운 스크롤'],
-  ['pt-BR', 'Português (Brasil)', 'S120 Rolagem Suave'],
-  ['es', 'Español', 'S120 Desplazamiento Suave'],
-  ['tr', 'Türkçe', 'S120 Akıcı Kaydırma'],
-  ['ru', 'Русский', 'S120 Плавная прокрутка'],
+  ['en', 'English', 'S120 · Smooth Scrolling for Windows 10/11'],
+  ['vi', 'Tiếng Việt', 'S120 · Cuộn mượt Windows 10/11'],
+  ['zh-Hans', '简体中文', 'S120 · Windows 10/11 平滑滚动'],
+  ['fr', 'Français', 'S120 · Défilement fluide pour Windows 10/11'],
+  ['de', 'Deutsch', 'S120 · Flüssiges Scrollen unter Windows 10/11'],
+  ['hi', 'हिन्दी', 'S120 · Windows 10/11 के लिए स्मूथ स्क्रॉलिंग'],
+  ['id', 'Bahasa Indonesia', 'S120 · Pengguliran mulus di Windows 10/11'],
+  ['it', 'Italiano', 'S120 · Scorrimento fluido su Windows 10/11'],
+  ['ja', '日本語', 'S120 · Windows 10/11 なめらかスクロール'],
+  ['ko', '한국어', 'S120 · Windows 10/11용 부드러운 스크롤'],
+  ['pt-BR', 'Português (Brasil)', 'S120 · Rolagem suave no Windows 10/11'],
+  ['es', 'Español', 'S120 · Desplazamiento suave en Windows 10/11'],
+  ['tr', 'Türkçe', 'S120 · Windows 10/11 için akıcı kaydırma'],
+  ['ru', 'Русский', 'S120 · Плавная прокрутка в Windows 10/11'],
 ] as const
-const expectedAliases = [...names.map(([, , name]) => name), 'SmoothScroll', 'Smooth Scroll']
+const expectedAliases = [...names.map(([, , name]) => name), 'SmoothScroll 120 Hz', 'SmoothScroll', 'Smooth Scroll']
 const localizedPaths = ['', '/vi', '/zh'].flatMap(prefix =>
   ['/', '/how-it-works/', '/faq/', '/privacy/'].map(path => prefix + path))
 const intentPaths = [
@@ -48,7 +48,7 @@ for (const path of expectedPaths) {
     expect(sites[0]).toMatchObject({
       '@id': 'https://smoothscroll.top/#website',
       url: 'https://smoothscroll.top/',
-      name: 'SmoothScroll 120 Hz',
+      name: 'S120',
       alternateName: expectedAliases,
     })
     expect(graph.find((item) => item['@type'] === 'SoftwareApplication')?.name).toBe('SmoothScroll')
@@ -58,7 +58,7 @@ for (const path of expectedPaths) {
     for (const org of graph.filter(item => item['@type'] === 'Organization')) {
       expect(org.name).toBe('SmoothScroll')
     }
-    expect(html).toContain('property="og:site_name" content="SmoothScroll 120 Hz"')
+    expect(html).toContain('property="og:site_name" content="S120"')
     expect(html).toContain('name="application-name" content="SmoothScroll"')
     expect(html).toContain(`rel="canonical" href="https://smoothscroll.top${path}"`)
     const alternateLanguages = [...html.matchAll(/<link [^>]*rel="alternate"[^>]*hrefLang="([^"]+)"[^>]*>/gi)]
@@ -75,10 +75,10 @@ for (const [path, heading] of [
   test(`${path} visibly explains adopted website names in a localized language section`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 780 })
     await page.goto(path)
-    await expect(page.locator('[data-hero-eyebrow]')).toContainText('SmoothScroll 120 Hz')
+    await expect(page.locator('[data-hero-eyebrow]')).toContainText('S120')
     const region = page.getByRole('region', { name: heading })
     await expect(region).toBeVisible()
-    await expect(region.getByText('SmoothScroll 120 Hz', { exact: false })).toBeVisible()
+    await expect(region.getByRole('heading', { name: `S120 · ${heading}`, exact: true })).toBeVisible()
     await expect(region.getByRole('listitem')).toHaveCount(names.length)
     for (const [lang, language, name] of names) {
       const item = region.locator(`li[lang="${lang}"]`)

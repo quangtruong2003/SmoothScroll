@@ -14,7 +14,7 @@ describe('SEO intent pages', () => {
     for (const page of intentPages) {
       const metadata = buildIntentMetadata(page)
       expect(metadata.alternates?.canonical).toBe(intentUrl(page.slug))
-      expect(metadata.openGraph).toMatchObject({ siteName: 'SmoothScroll 120 Hz' })
+      expect(metadata.openGraph).toMatchObject({ siteName: 'S120' })
       expect(page.title).toContain('SmoothScroll')
       expect(page.description.length).toBeGreaterThan(100)
       expect(titles.has(page.title)).toBe(false)

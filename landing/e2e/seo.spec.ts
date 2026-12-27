@@ -53,11 +53,11 @@ for (const [path, canonical] of canonicalCases) {
 test('homepage publishes complete social preview metadata', async ({ request }) => {
   const html = await (await request.get('/')).text()
 
-  expect(html).toContain('<title>SmoothScroll – Free Smooth Scrolling for Windows 10/11</title>')
+  expect(html).toContain('<title>Smooth Scrolling for Windows 10/11 | S120</title>')
   expect(html).toContain('name="description" content="Enjoy fluid 120 Hz mouse wheel scrolling across apps. Customize acceleration, scroll direction, and per-app or per-monitor profiles. No telemetry.')
   expect(html).toContain('property="og:title"')
   expect(html).toContain('property="og:description"')
-  expect(html).toContain('property="og:site_name" content="SmoothScroll 120 Hz"')
+  expect(html).toContain('property="og:site_name" content="S120"')
   expect(html).toContain('property="og:url" content="https://smoothscroll.top/"')
   expect(html).toContain('property="og:image" content="https://smoothscroll.top/assets/og-image.png"')
   expect(html).toContain('property="og:image:width" content="1200"')
@@ -99,8 +99,8 @@ test('homepage publishes a consistent preferred site name', async ({ request }) 
   const webSite = graph.find((item) => item['@type'] === 'WebSite')
 
   expect(webSite).toMatchObject({
-    name: 'SmoothScroll 120 Hz',
-    alternateName: expect.arrayContaining(['S120 Scroll', 'S120 Cuộn Mượt', 'S120 平滑滚动', 'SmoothScroll', 'Smooth Scroll']),
+    name: 'S120',
+    alternateName: expect.arrayContaining(['S120 · Smooth Scrolling for Windows 10/11', 'S120 · Cuộn mượt Windows 10/11', 'S120 · Windows 10/11 平滑滚动', 'SmoothScroll', 'Smooth Scroll']),
     url: 'https://smoothscroll.top/',
   })
 })
